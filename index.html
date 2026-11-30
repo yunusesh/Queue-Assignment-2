@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="An interactive M/M/1 queue simulation with a roller coaster theme.">
+<title>Roller Coaster Queue Simulator</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top"><div class="brand"><div class="logo" aria-hidden="true">🎢</div><div><h1>Roller Coaster Queue</h1><p>An M/M/1 queue simulation</p></div></div><div class="model" aria-label="Queue model">M/M/1 · One boarding station</div></header>
+<main>
+<section class="panel control-panel" aria-label="Simulation controls">
+<div class="buttons"><button id="start">▶ Start</button><button id="pause" class="secondary" disabled>Ⅱ Pause</button><button id="reset" class="secondary">↺ Reset</button></div>
+<div class="rates"><label>Arrival rate (λ)<span>Guests per simulated minute</span><input id="lambda" type="number" min="0.01" max="20" step="0.1" value="0.8"></label><label>Service rate (μ)<span>Guests per simulated minute</span><input id="mu" type="number" min="0.01" max="20" step="0.1" value="1.0"></label><button id="apply" class="secondary">Apply rates</button></div>
+<div class="speed"><label for="speed">Simulation speed</label><select id="speed"><option value="1">1×</option><option value="4" selected>4×</option><option value="10">10×</option></select></div>
+</section>
+<section class="stats" aria-label="Simulation statistics">
+<div class="panel stat"><span>Waiting in line</span><strong id="queueLength">0</strong></div><div class="panel stat"><span>Total arrivals</span><strong id="arrivals">0</strong></div><div class="panel stat"><span>Guests served</span><strong id="served">0</strong></div><div class="panel stat"><span>Average wait</span><strong><span id="averageWait">0.00</span> min</strong></div><div class="panel stat"><span>Simulation time</span><strong><span id="simTime">0.00</span> min</strong></div><div class="panel stat"><span>Server utilization</span><strong id="utilization">0%</strong></div>
+</section>
+<section class="panel park" aria-label="Roller coaster park illustration"><div class="clouds" aria-hidden="true">☁️　　　　☁️</div><div class="track" aria-hidden="true">〰️〰️〰️〰️〰️〰️</div><div class="sign">🎢 <b>THE BIG LOOP</b><small>Roller coaster boarding</small></div><div class="station"><div class="operator-card"><span class="status" id="serverStatus">Idle</span><div class="operator" aria-hidden="true">🧑‍✈️</div><div id="serving">No guest boarding</div></div><div class="car" aria-hidden="true">🚃</div></div></section>
+<section class="panel line-panel"><div class="line-header"><div><h2>Guest line</h2><p>Guests move from left to right</p></div><span class="line-count" id="lineCount">0 waiting</span></div><div id="line" class="line" aria-live="polite"><div class="empty">No guests waiting. Press Start!</div></div><div class="legend"><span><i class="blue"></i> Waiting</span><span><i class="orange"></i> Currently boarding</span></div></section>
+<section class="panel"><h2>Activity log</h2><ul id="events" class="events" aria-live="polite"><li>Ready to simulate. Press Start.</li></ul></section>
+<section class="panel info"><h2>About the M/M/1 queue</h2><p><b>λ (lambda)</b> is the average arrival rate, while <b>μ (mu)</b> is the average service rate. Guest arrivals and ride service durations are independently generated using exponential distributions.</p><p>In this simulation, the boarding station serves one guest at a time and the waiting line follows FIFO (first in, first out). Time advances faster than real time.</p><p class="formula">Utilization: ρ = λ / μ · A stable system requires λ &lt; μ.</p><p id="stability" class="stability">With the current rates, the queue is stable in the long run.</p></section>
+</main><footer>Roller Coaster Queue · Client-side M/M/1 simulator</footer>
+<script src="app.js"></script>
+</body></html>
